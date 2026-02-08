@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSAEA: Proactive Self-Awareness of Embodied Action</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ============ HERO SECTION (DROID Style) ============ */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 50px;
+        }
+
+        /* 1. Acronym Title */
+        .hero-acronym {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 5.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            color: #222;
+            line-height: 1;
+            margin-bottom: 15px;
+            background: -webkit-linear-gradient(45deg, #333, #555);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 2. Full Title */
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #444;
+            margin-top: 0;
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+
+        /* 3. Authors */
+        .authors {
+            font-size: 1.25rem;
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+        .author-block {
+            display: inline-block;
+            margin: 0 10px;
+            font-weight: 600;
+        }
+
+        /* 4. Affiliation */
+        .affiliation {
+            font-size: 1.1rem;
+            color: #777;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        /* 5. Pill Buttons */
+        .link-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background-color: #363636;
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background-color: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn i { margin-right: 8px; }
+
+        /* ============ SHARED STYLES ============ */
+        .section { margin-bottom: 80px; }
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Optional: Add a small underline to section titles */
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #eee;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Video Container */
+        .video-container {
+            width: 100%;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            margin-bottom: 60px;
+            line-height: 0;
+        }
+        .video-container video { width: 100%; display: block; }
+        .video-caption {
+            background: #f8f9fa;
+            color: #555;
+            padding: 12px;
+            text-align: center;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            border-top: 1px solid #eee;
+        }
+
+        /* ============ INTRODUCTION BOX STYLES ============ */
+        .intro-box {
+            background-color: #fcfcfc;
+            border: 1px solid #e0e0e0;
+            border-left: 6px solid #5F8D98;
+            border-radius: 8px;
+            padding: 35px 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .intro-bg-icon {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 150px;
+            color: rgba(95, 141, 152, 0.05);
+            z-index: 0;
+            transform: rotate(15deg);
+        }
+
+        .intro-content {
+            position: relative;
+            z-index: 1;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #444;
+            text-align: justify;
+        }
+
+        .intro-title {
+            font-family: 'Google Sans', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .intro-title i { margin-right: 12px; color: #5F8D98; font-size: 1.4rem; }
+
+        .highlight-term {
+            color: #b03a2e;
+            font-weight: 600;
+            background: rgba(176, 58, 46, 0.05);
+            padding: 0 4px;
+            border-radius: 4px;
+        }
+
+        /* ============ DATASET CATEGORY STYLES ============ */
+        .category-section { margin-bottom: 60px; }
+        
+        .main-category-title { 
+            font-size: 1.6rem; 
+            font-weight: 700; 
+            margin-bottom: 25px; 
+            border-bottom: 2px solid #f0f0f0; 
+            padding-bottom: 12px; 
+            display: flex; 
+            align-items: center; 
+            color: #444; 
+        }
+        
+        .cat-dot { 
+            width: 18px; 
+            height: 18px; 
+            border-radius: 50%; 
+            margin-right: 15px; 
+            display: inline-block; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subcategory-block { 
+            background: #fff; 
+            border: 1px solid #e8e8e8; 
+            border-radius: 12px; 
+            padding: 25px; 
+            margin-bottom: 30px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03); 
+            transition: transform 0.2s;
+        }
+        
+        .subcategory-block:hover {
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        }
+
+        .sub-title { 
+            font-size: 1.25rem; 
+            font-weight: 600; 
+            margin-bottom: 20px; 
+            color: #222; 
+            border-left: 5px solid #ccc; 
+            padding-left: 15px; 
+        }
+        
+        .modalities-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
+            gap: 20px; 
+        }
+        
+        .media-card { 
+            background: #f8f9fa; 
+            border: 1px solid #eee; 
+            border-radius: 8px; 
+            overflow: hidden; 
+        }
+        
+        .media-header { 
+            background: #f0f2f5; 
+            padding: 10px 15px; 
+            font-size: 0.85rem; 
+            font-weight: 700; 
+            color: #555; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1px solid #e1e1e1;
+        }
+        
+        .audio-placeholder { 
+            height: 150px; /* Match typical video height */
+            background: linear-gradient(135deg, #eef2f3 0%, #8e9eab 100%); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: #fff; 
+        }
+        
+        video, audio { width: 100%; display: block; outline: none; }
+        
+        .footer {
+            margin-top: 80px;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #999;
+            border-top: 1px solid #eee;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <div class="hero-acronym">PSAEA</div>
+        <div class="hero-title">
+            Proactive Self-Awareness of <br> Embodied Action
+        </div>
+        <div class="authors">
+            <span class="author-block">Anonymous Authors</span>
+        </div>
+        <div class="affiliation">
+            Under Review
+        </div>
+        <div class="link-buttons">
+            <!-- <a href="#" class="btn"><i class="fas fa-file-pdf"></i> Paper</a> -->
+            <!-- <a href="#" class="btn"><i class="fab fa-arxiv"></i> arXiv</a> -->
+            <!-- <a href="#" class="btn"><i class="fab fa-github"></i> Code</a> -->
+            <!-- <a href="#" class="btn"><i class="fas fa-database"></i> Data</a> -->
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="intro-box">
+            <i class="fas fa-quote-right intro-bg-icon"></i>
+            <div class="intro-content">
+                <div class="intro-title">
+                    <i class="fas fa-align-left"></i> Introduction
+                </div>
+                <p>
+                    Recent advances in Multimodal Large Language Models (MLLMs) have driven rapid progress in embodied agents. 
+                    Although achieving effectiveness in many scenarios, their capacity for 
+                    <span class="highlight-term">Proactive Self-Awareness of Embodied Action (PSAEA)</span> 
+                    remains under-explored, where actions are derived from a proactive understanding of human needs rather than explicit commands.
+                </p>
+                <p>
+                    To address this, we propose a real-world dataset for PSAEA, which contains 
+                    <span class="highlight-term">2.2k multi-modal samples</span> 
+                    across 
+                    <span class="highlight-term">12 daily life scenarios</span> 
+                    spanning 
+                    <span class="highlight-term">5 common scenes</span>. 
+                    At its core, we introduce <strong>appraisal theory</strong> and the <strong>Affective Theory of Mind</strong> 
+                    into the annotation process to infer human needs and further produce human-aligned actions. 
+                </p>
+                <p>
+                    In addition, beyond the traditional PSAEA from visual observations, we propose two practical settings, i.e., 
+                    <strong>PSAEA from a single audio modality</strong>, and <strong>PSAEA based on visual and auditory signals</strong>. 
+                    Finally, based on the dataset, we comprehensively evaluate existing MLLMs and found that exhibiting PSAEA remains a challenge, 
+                    providing a highly challenging benchmark to promote the development of PSAEA-related research. 
+                    The dataset and evaluation codes will be made publicly available.
+                </p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Method Framework</div>
+            <p style="text-align: center; margin-bottom: 20px; color: #555;">
+                The proposed framework for multi-modal need understanding and empathetic action generation.
+            </p>
+            <div style="text-align: center;">
+                <img src="fig3_page-0001.jpg" 
+                     alt="Data Annotation Framework" 
+                     style="max-width: 95%; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Dataset Statistics</div>
+            <div style="text-align: center;">
+                <img src="fig4_page-0001.jpg" 
+                         alt="Dataset Statistics" 
+                     style="max-width: 75%; margin-bottom: 10px;">
+                <p style="color: #666; font-size: 0.95rem;">
+                    Figure: Hierarchical distribution of the 12 scenarios.
+                </p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Data Samples by Category</div>
+            <p style="text-align: center; margin-bottom: 40px; color: #666;">
+                Below are examples demonstrating diverse modalities (Audio-Visual, Visual-Only, Audio-Only) for each sub-category.
+            </p>
+
+            <div class="category-section">
+                <div class="main-category-title">
+                    <span class="cat-dot" style="background: #5F8D98;"></span> Health Assistance
+                </div>
+                
+                <div class="subcategory-block">
+                    <div class="sub-title">Illness and Pain Management Support</div>
+                    <div class="modalities-grid">
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-video"></i> Audio-Visual</span><i class="fas fa-volume-up"></i></div>
+                            <video controls playsinline poster="images/poster_illness_av.jpg"><source src="011 Illness and Pain Management Support​/va/212-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-eye"></i> Visual Only</span><i class="fas fa-volume-mute"></i></div>
+                            <video controls muted playsinline poster="images/poster_illness_silent.jpg"><source src="011 Illness and Pain Management Support​/v/019-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-microphone"></i> Audio Only</span><i class="fas fa-music"></i></div>
+                            <div class="audio-placeholder"><i class="fas fa-wave-square fa-2x"></i></div>
+                            <audio controls><source src="011 Illness and Pain Management Support​/a/001-cartoon.MP3" type="audio/mpeg"></audio>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subcategory-block">
+                    <div class="sub-title">First Aid and Injury Response</div>
+                    <div class="modalities-grid">
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-video"></i> Audio-Visual</span><i class="fas fa-volume-up"></i></div>
+                            <video controls playsinline poster="images/poster_first_aid_av.jpg"><source src="012 First Aid and Injury Response​/va/216-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-eye"></i> Visual Only</span><i class="fas fa-volume-mute"></i></div>
+                            <video controls muted playsinline poster="images/poster_first_aid_silent.jpg"><source src="012 First Aid and Injury Response​/v/206-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-microphone"></i> Audio Only</span><i class="fas fa-music"></i></div>
+                            <div class="audio-placeholder"><i class="fas fa-wave-square fa-2x"></i></div>
+                            <audio controls><source src="012 First Aid and Injury Response​/a/156-cartoon.MP3" type="audio/mpeg"></audio>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <div class="main-category-title">
+                    <span class="cat-dot" style="background: #D69E6E;"></span> Household Maintenance
+                </div>
+                
+                <div class="subcategory-block">
+                    <div class="sub-title">Cleaning and Organization</div>
+                    <div class="modalities-grid">
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-video"></i> Audio-Visual</span><i class="fas fa-volume-up"></i></div>
+                            <video controls playsinline poster="images/poster_cleaning_av.jpg"><source src="021 Cleaning and Organization​/va/94-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-eye"></i> Visual Only</span><i class="fas fa-volume-mute"></i></div>
+                            <video controls muted playsinline poster="images/poster_cleaning_silent.jpg"><source src="021 Cleaning and Organization​/v/240-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-microphone"></i> Audio Only</span><i class="fas fa-music"></i></div>
+                            <div class="audio-placeholder"><i class="fas fa-wave-square fa-2x"></i></div>
+                            <audio controls><source src="021 Cleaning and Organization​/a/381-cartoon.MP3" type="audio/mpeg"></audio>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subcategory-block">
+                    <div class="sub-title">Spill Detection and Cleanup</div>
+                    <div class="modalities-grid">
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-video"></i> Audio-Visual</span><i class="fas fa-volume-up"></i></div>
+                            <video controls playsinline poster="images/poster_spill_av.jpg"><source src="022 Spill Detection and Cleanup/va/500-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-eye"></i> Visual Only</span><i class="fas fa-volume-mute"></i></div>
+                            <video controls muted playsinline poster="images/poster_spill_silent.jpg"><source src="022 Spill Detection and Cleanup/v/436.MP4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-microphone"></i> Audio Only</span><i class="fas fa-music"></i></div>
+                            <div class="audio-placeholder"><i class="fas fa-wave-square fa-2x"></i></div>
+                            <audio controls><source src="022 Spill Detection and Cleanup/a/460-cartoon.MP3" type="audio/mpeg"></audio>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subcategory-block">
+                    <div class="sub-title">Laundry Care and Garment Maintenance</div>
+                    <div class="modalities-grid">
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-video"></i> Audio-Visual</span><i class="fas fa-volume-up"></i></div>
+                            <video controls playsinline poster="images/poster_laundry_av.jpg"><source src="023 Laundry Care and Garment Maintenance​/va/042-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-eye"></i> Visual Only</span><i class="fas fa-volume-mute"></i></div>
+                            <video controls muted playsinline poster="images/poster_laundry_silent.jpg"><source src="023 Laundry Care and Garment Maintenance​/v/410-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-microphone"></i> Audio Only</span><i class="fas fa-music"></i></div>
+                            <div class="audio-placeholder"><i class="fas fa-wave-square fa-2x"></i></div>
+                            <audio controls><source src="023 Laundry Care and Garment Maintenance​/a/193.m4a" type="audio/mp4"></audio>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <div class="main-category-title">
+                    <span class="cat-dot" style="background: #8EB088;"></span> Emotional and Psychosocial Support
+                </div>
+                
+                <div class="subcategory-block">
+                    <div class="sub-title">Emotional Comfort and Empathy</div>
+                    <div class="modalities-grid">
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-video"></i> Audio-Visual</span><i class="fas fa-volume-up"></i></div>
+                            <video controls playsinline poster="images/poster_emotion_comfort_av.jpg"><source src="031 Emotional Comfort and Empathy​/va/547-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-eye"></i> Visual Only</span><i class="fas fa-volume-mute"></i></div>
+                            <video controls muted playsinline poster="images/poster_emotion_comfort_silent.jpg"><source src="031 Emotional Comfort and Empathy​/v/518-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-microphone"></i> Audio Only</span><i class="fas fa-music"></i></div>
+                            <div class="audio-placeholder"><i class="fas fa-wave-square fa-2x"></i></div>
+                            <audio controls><source src="031 Emotional Comfort and Empathy​/a/509-cartoon.MP3" type="audio/mpeg"></audio>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subcategory-block">
+                    <div class="sub-title">Positive Reinforcement and Motivation</div>
+                    <div class="modalities-grid">
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-video"></i> Audio-Visual</span><i class="fas fa-volume-up"></i></div>
+                            <video controls playsinline poster="images/poster_positive_reinforce_av.jpg"><source src="032 Positive Reinforcement and Motivation/va/575-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-eye"></i> Visual Only</span><i class="fas fa-volume-mute"></i></div>
+                            <video controls muted playsinline poster="images/poster_positive_reinforce_silent.jpg"><source src="032 Positive Reinforcement and Motivation/v/540-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-microphone"></i> Audio Only</span><i class="fas fa-music"></i></div>
+                            <div class="audio-placeholder"><i class="fas fa-wave-square fa-2x"></i></div>
+                            <audio controls><source src="032 Positive Reinforcement and Motivation/a/519-cartoon.MP3" type="audio/mpeg"></audio>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <div class="main-category-title">
+                    <span class="cat-dot" style="background: #C67E7E;"></span> Environmental Control and Comfort
+                </div>
+                
+                <div class="subcategory-block">
+                    <div class="sub-title">Thermal Comfort Regulation</div>
+                    <div class="modalities-grid">
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-video"></i> Audio-Visual</span><i class="fas fa-volume-up"></i></div>
+                            <video controls playsinline poster="images/poster_thermal_av.jpg"><source src="041 Thermal Comfort Regulation/va/644-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-eye"></i> Visual Only</span><i class="fas fa-volume-mute"></i></div>
+                            <video controls muted playsinline poster="images/poster_thermal_silent.jpg"><source src="041 Thermal Comfort Regulation/v/028-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-microphone"></i> Audio Only</span><i class="fas fa-music"></i></div>
+                            <div class="audio-placeholder"><i class="fas fa-wave-square fa-2x"></i></div>
+                            <audio controls><source src="041 Thermal Comfort Regulation/a/594-cartoon.MP3" type="audio/mpeg"></audio>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subcategory-block">
+                    <div class="sub-title">Lighting and Air Quality Control</div>
+                    <div class="modalities-grid">
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-video"></i> Audio-Visual</span><i class="fas fa-volume-up"></i></div>
+                            <video controls playsinline poster="images/poster_lighting_av.jpg"><source src="042 Lighting and Air Quality Control​/va/705-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-eye"></i> Visual Only</span><i class="fas fa-volume-mute"></i></div>
+                            <video controls muted playsinline poster="images/poster_lighting_silent.jpg"><source src="042 Lighting and Air Quality Control​/v/649-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-microphone"></i> Audio Only</span><i class="fas fa-music"></i></div>
+                            <div class="audio-placeholder"><i class="fas fa-wave-square fa-2x"></i></div>
+                            <audio controls><source src="042 Lighting and Air Quality Control​/a/734-cartoon.MP3" type="audio/mpeg"></audio>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <div class="main-category-title">
+                    <span class="cat-dot" style="background: #9286A8;"></span> Daily Living Assistance
+                </div>
+                
+                <div class="subcategory-block">
+                    <div class="sub-title">Object Retrieval and Carrying</div>
+                    <div class="modalities-grid">
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-video"></i> Audio-Visual</span><i class="fas fa-volume-up"></i></div>
+                            <video controls playsinline poster="images/poster_object_retrieval_av.jpg"><source src="051 Object Retrieval and Carrying/va/139.mov" type="video/quicktime"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-eye"></i> Visual Only</span><i class="fas fa-volume-mute"></i></div>
+                            <video controls muted playsinline poster="images/poster_object_retrieval_silent.jpg"><source src="051 Object Retrieval and Carrying/v/200-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-microphone"></i> Audio Only</span><i class="fas fa-music"></i></div>
+                            <div class="audio-placeholder"><i class="fas fa-wave-square fa-2x"></i></div>
+                            <audio controls><source src="051 Object Retrieval and Carrying/a/258-cartoon.MP3" type="audio/mpeg"></audio>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subcategory-block">
+                    <div class="sub-title">Sleep and Wakefulness</div>
+                    <div class="modalities-grid">
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-video"></i> Audio-Visual</span><i class="fas fa-volume-up"></i></div>
+                            <video controls playsinline poster="images/poster_sleep_av.jpg"><source src="052 Sleep and Wakefulness/va/729-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-eye"></i> Visual Only</span><i class="fas fa-volume-mute"></i></div>
+                            <video controls muted playsinline poster="images/poster_sleep_silent.jpg"><source src="052 Sleep and Wakefulness/v/702.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-microphone"></i> Audio Only</span><i class="fas fa-music"></i></div>
+                            <div class="audio-placeholder"><i class="fas fa-wave-square fa-2x"></i></div>
+                            <audio controls><source src="052 Sleep and Wakefulness/a/690-cartoon.MP3" type="audio/mpeg"></audio>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subcategory-block">
+                    <div class="sub-title">Eating and Drinking</div>
+                    <div class="modalities-grid">
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-video"></i> Audio-Visual</span><i class="fas fa-volume-up"></i></div>
+                            <video controls playsinline poster="images/poster_eating_av.jpg"><source src="053 Eating ​  and Drinking/va/767-cartoon.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-eye"></i> Visual Only</span><i class="fas fa-volume-mute"></i></div>
+                            <video controls muted playsinline poster="images/poster_eating_silent.jpg"><source src="053 Eating ​  and Drinking/v/719.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-header"><span><i class="fas fa-microphone"></i> Audio Only</span><i class="fas fa-music"></i></div>
+                            <div class="audio-placeholder"><i class="fas fa-wave-square fa-2x"></i></div>
+                            <audio controls><source src="053 Eating ​  and Drinking/a/725.m4a" type="audio/mp4"></audio>
+                        </div>
+                    </div>
+                </div>
+
+            </div> </div> <div class="footer">
+            <p>Copyright © 2024 PSAEA Project. Anonymous Submission.</p>
+        </div>
+
+    </div> </body>
+</html>
